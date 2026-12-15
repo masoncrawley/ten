@@ -66,9 +66,11 @@ main, #feed, .page { min-height: 0; height: 100%; }
   min-height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
   display: flex; flex-direction: column; gap: 1.125rem;
   padding: calc(env(safe-area-inset-top) + 1rem) var(--edge) 1rem;
-  background: var(--ground); color: var(--text);
+  background: var(--ground); color: var(--text); touch-action: pan-y; transition: transform 240ms var(--ease);
 }
+.card.dragging { transition: none; user-select: none; -webkit-user-select: none; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; font: 600 1rem/1.2 var(--cover); }
+.card-top span:first-child { white-space: nowrap; }
 .ticks { display: flex; gap: 4px; flex: 0 1 9.5rem; }
 .ticks i { height: 4px; flex: 1; border-radius: 2px; background: currentColor; opacity: 0.28; }
 .ticks i.on { opacity: 1; }
@@ -129,6 +131,7 @@ nav button[aria-current] .icon { stroke-width: 3; }
 .lessons li { color: inherit; }
 .lessons button::before { content: ""; width: 1.25rem; height: 1.25rem; flex: none; border-radius: 50%; background: var(--swatch); }
 .lessons span { flex: 1; }
+.lessons small { display: block; margin-top: 0.125rem; font: 400 0.9375rem/1.3 var(--pages); }
 .lessons em { display: inline-flex; align-items: center; gap: 0.25rem; font-style: normal; }
 
 /* Lesson */
@@ -136,9 +139,9 @@ dialog {
   inset: 0; width: 100%; max-width: 30rem; height: 100dvh; max-height: none; margin: 0 auto; padding: 0; border: 0;
   background: var(--ground); color: var(--text); overflow: hidden;
 }
-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: rise 360ms var(--ease); }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: slide 320ms var(--ease); }
 dialog::backdrop { background: rgb(0 0 0 / 0.5); }
-@keyframes rise { from { transform: translateY(100%); } }
+@keyframes slide { from { transform: translateX(100%); } }
 .lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: calc(env(safe-area-inset-top) + 0.75rem) var(--edge) 0.5rem; }
 .lesson-top h2 { font-size: 1.125rem; line-height: 1.2; }
 .lesson-top .btn { border-color: transparent; margin-right: -0.75rem; }
