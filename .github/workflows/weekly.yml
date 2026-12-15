@@ -1,0 +1,31 @@
+# Publishes new weekly content. Takes only weekly.json from the writer's branch, checks it with the
+# rules already on main (additions only), and leaves every other file alone.
+name: Weekly content
+on:
+  push:
+    branches: ['claude/**']
+    paths: [weekly.json]
+permissions:
+  contents: write
+  pages: write
+concurrency: weekly
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          git fetch --depth=1 origin "$SHA"
+          git show "$SHA:weekly.json" > "$RUNNER_TEMP/new.json"
+          node tools/check-weekly.js weekly.json "$RUNNER_TEMP/new.json"
+          cp "$RUNNER_TEMP/new.json" weekly.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add this week's ideas" -- weekly.json
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
