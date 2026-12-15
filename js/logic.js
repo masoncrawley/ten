@@ -78,8 +78,10 @@ function weightedIndex(weights, rand) {
   return weights.length - 1;
 }
 
-/** Draw `n` cards: topic first (by weight), then a card from it. Avoids three in a row of a topic. */
-function draw(pool, n, s, rand, out) {
+export const isRecent = (card, today) => Boolean(card.added) && card.added >= addDays(today, -14);
+
+/** Draw `n` cards: topic first (by weight), then a card from it, favouring recent additions. Avoids three in a row of a topic. */
+function draw(pool, n, s, rand, out, today) {
   const byTopic = {};
   for (const c of pool) (byTopic[c.topic] ||= []).push(c);
   while (n > 0) {
@@ -88,7 +90,7 @@ function draw(pool, n, s, rand, out) {
     const [a, b] = out.slice(-2).map(x => x.card.topic);
     if (a && a === b && topics.length > 1) topics = topics.filter(t => t !== a);
     const list = byTopic[topics[weightedIndex(topics.map(t => topicWeight(s, t)), rand)]];
-    out.push({ card: list.splice(Math.floor(rand() * list.length), 1)[0], review: false });
+    out.push({ card: list.splice(weightedIndex(list.map(c => (isRecent(c, today) ? 5 : 1)), rand), 1)[0], review: false });
     n--;
   }
 }
@@ -98,7 +100,7 @@ export function pickBatch(cards, s, today, rand = Math.random, size = BATCH) {
   const due = dueReviews(cards, s, today).slice(0, MAX_REVIEWS);
   const fresh = cards.filter(c => !s.seen[c.id] && !s.saved[c.id]);
   const out = [];
-  draw(fresh, size - due.length, s, rand, out);
+  draw(fresh, size - due.length, s, rand, out, today);
 
   const missing = size - due.length - out.length;
   if (missing > 0) {
@@ -106,7 +108,7 @@ export function pickBatch(cards, s, today, rand = Math.random, size = BATCH) {
     const old = cards.filter(c => !used.has(c.id))
       .sort((a, b) => ((s.seen[a.id] || '') < (s.seen[b.id] || '') ? -1 : 1))
       .slice(0, missing * 2);
-    draw(old, missing, s, rand, out);
+    draw(old, missing, s, rand, out, today);
   }
   due.forEach((card, i) => placeReview(out, card, 2 + i * 3));
   return out;

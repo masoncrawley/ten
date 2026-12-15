@@ -1,8 +1,9 @@
 import { CARDS, TOPICS } from './cards.js';
 import { LESSONS } from './lessons.js';
-import { art } from './art.js';
+import { art, MOTIFS } from './art.js';
 import { fetchCards } from './wiki.js';
 import { load, save } from './store.js';
+import { parseWeekly } from './weekly-rules.js';
 import { pickBatch, dayKey, addDays, streak, toggleSave, gradeReview, markSeen, markSkipped, markStudied, dueReviews } from './logic.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -17,7 +18,9 @@ let batch = [];
 let batchDay = dayKey();
 let warned = false;
 
-const deck = () => [...CARDS, ...state.extra];
+const lessons = { ...LESSONS };
+let weekly = [];
+const deck = () => [...CARDS, ...weekly, ...state.extra];
 const findCard = id => deck().find(c => c.id === id);
 
 function update(next) {
@@ -147,6 +150,47 @@ async function topUp() {
   }
 }
 
+/* ---------- Weekly additions ---------- */
+
+const WEEKLY = 'weekly.json';
+const KNOWN = {
+  motifs: Object.keys(MOTIFS),
+  lessonTopics: Object.fromEntries(Object.entries(LESSONS).map(([id, l]) => [id, l.topic])),
+  headlines: CARDS.map(c => c.head),
+};
+const weeklyStore = () => self.caches?.open('weekly').catch(() => undefined);
+
+/** Use a weekly file, unless it has fewer ideas than we already hold: additions only, nothing is taken away. */
+async function takeWeekly(res) {
+  const found = parseWeekly(await res.json(), KNOWN);
+  if (found.cards.length < weekly.length) return false;
+  weekly = found.cards;
+  Object.assign(lessons, found.lessons);
+  return true;
+}
+
+/** Fetch the latest weekly file. New ideas join from the next batch, so nothing moves under your thumb. */
+async function refreshWeekly() {
+  try {
+    const res = await fetch(WEEKLY, { cache: 'no-cache' });
+    if (!res.ok) return;
+    const had = weekly.length;
+    const copy = res.clone();
+    if (!await takeWeekly(res)) return;
+    await (await weeklyStore())?.put(WEEKLY, copy);
+    if (had && weekly.length > had) toast(`${plural(weekly.length - had, 'new idea')} added.`);
+  } catch { /* offline, or a bad file: keep what we have */ }
+}
+
+async function start() {
+  try {
+    const kept = await (await weeklyStore())?.match(WEEKLY);
+    if (kept) await takeWeekly(kept);
+  } catch { /* no stored copy */ }
+  newBatch();
+  refreshWeekly();
+}
+
 function onAction(e) {
   const el = e.target.closest('[data-act]');
   if (!el) return;
@@ -188,7 +232,7 @@ const dialog = $('#lesson');
 let lessonId = null;
 
 function openLesson(id) {
-  const l = LESSONS[id];
+  const l = lessons[id];
   lessonId = id;
   const options = l.quiz.options.map((text, i) => ({ text, right: i === l.quiz.answer })).sort(() => Math.random() - 0.5);
   const total = l.steps.length + 1;
@@ -235,7 +279,7 @@ function openLesson(id) {
 }
 
 function answer(btn) {
-  const { quiz, title } = LESSONS[lessonId];
+  const { quiz, title } = lessons[lessonId];
   const right = btn.dataset.right === 'true';
   for (const o of dialog.querySelectorAll('.option')) {
     o.disabled = true;
@@ -283,7 +327,7 @@ function renderStats() {
   const today = dayKey();
   const run = streak(state.days, today);
   const read = Object.keys(state.seen).length;
-  const done = Object.keys(state.lessons).filter(id => LESSONS[id]).length;
+  const done = Object.keys(state.lessons).filter(id => lessons[id]).length;
   const week = [...Array(7).keys()].map(i => addDays(today, i - 6));
   const name = (d, opt) => new Date(`${d}T12:00`).toLocaleDateString('en-US', opt);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -291,7 +335,7 @@ function renderStats() {
     <p class="body">${read ? `You’ve read ${plural(read, 'idea')}${done ? ` and finished ${plural(done, 'lesson')}` : ''}.` : 'Read one idea and your week starts filling in.'}</p>
     <ol class="week" aria-label="Ideas read each day this week">${week.map(d => `<li${state.days[d] ? ' class="on"' : ''}${d === today ? ' aria-current="date"' : ''}><span aria-hidden="true">${name(d, { weekday: 'narrow' })}</span><b aria-label="${name(d, { weekday: 'long' })}: ${state.days[d] || 0}">${state.days[d] || 0}</b></li>`).join('')}</ol>
     <h2>Lessons</h2>
-    <ul class="lessons">${Object.entries(LESSONS).map(([id, l]) => `<li data-topic="${l.topic}"><button data-act="lesson" data-lesson="${id}"><span>${esc(l.title)}</span>${state.lessons[id] ? `<em>Done${icon('check')}</em>` : icon('next')}</button></li>`).join('')}</ul>
+    <ul class="lessons">${Object.entries(lessons).reverse().map(([id, l]) => `<li data-topic="${l.topic}"><button data-act="lesson" data-lesson="${id}"><span>${esc(l.title)}</span>${state.lessons[id] ? `<em>Done${icon('check')}</em>` : icon('next')}</button></li>`).join('')}</ul>
     ${standalone ? '' : '<h2>Put Ten on your home screen</h2><p class="body">iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open the Chrome menu, then Add to Home screen.</p>'}`;
 }
 
@@ -311,11 +355,11 @@ document.addEventListener('click', e => {
   onAction(e);
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && batchDay !== dayKey() && !dialog.open) { newBatch(); showTab('feed'); }
+  if (document.visibilityState === 'visible' && batchDay !== dayKey() && !dialog.open) { newBatch(); showTab('feed'); refreshWeekly(); }
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => tint(document.body.dataset.topic));
 
 if (history.state?.lesson) history.replaceState(null, ''); // reloaded in the middle of a lesson
-newBatch();
+start();
 navigator.storage?.persist?.().catch(() => {});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
