@@ -1,0 +1,17 @@
+{
+  "name": "Ten: learn ten things, then stop",
+  "short_name": "Ten",
+  "description": "A swipeable feed of ideas worth knowing. Ten at a time.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2d544",
+  "theme_color": "#f2d544",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
