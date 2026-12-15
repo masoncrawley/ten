@@ -6,7 +6,7 @@ const MAX_REVIEWS = 3;
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-export const emptyState = () => ({ seen: {}, saved: {}, days: {}, affinity: {}, lessons: {}, extra: [], hinted: false });
+export const emptyState = () => ({ seen: {}, saved: {}, days: {}, affinity: {}, lessons: {}, hinted: false });
 
 /** Turn whatever was in storage into a usable state, dropping anything malformed. */
 export function normalize(raw) {
@@ -21,7 +21,6 @@ export function normalize(raw) {
   keep('days', v => Number.isFinite(v) && v > 0);
   keep('affinity', Number.isFinite);
   keep('lessons', v => isObj(v) && isDay(v.day));
-  if (Array.isArray(raw.extra)) s.extra = raw.extra.filter(c => isObj(c) && c.id && c.topic && c.head && c.body);
   s.hinted = raw.hinted === true;
   return s;
 }
@@ -80,7 +79,7 @@ function weightedIndex(weights, rand) {
 
 export const isRecent = (card, today) => Boolean(card.added) && card.added >= addDays(today, -14);
 
-/** Draw `n` cards: topic first (by weight), then a card from it, favouring recent additions. Avoids three in a row of a topic. */
+/** Draw `n` cards: topic first (by weight), then a card from it, favouring recent additions and books. Avoids three in a row of a topic. */
 function draw(pool, n, s, rand, out, today) {
   const byTopic = {};
   for (const c of pool) (byTopic[c.topic] ||= []).push(c);
@@ -90,7 +89,7 @@ function draw(pool, n, s, rand, out, today) {
     const [a, b] = out.slice(-2).map(x => x.card.topic);
     if (a && a === b && topics.length > 1) topics = topics.filter(t => t !== a);
     const list = byTopic[topics[weightedIndex(topics.map(t => topicWeight(s, t)), rand)]];
-    out.push({ card: list.splice(weightedIndex(list.map(c => (isRecent(c, today) ? 5 : 1)), rand), 1)[0], review: false });
+    out.push({ card: list.splice(weightedIndex(list.map(c => (isRecent(c, today) ? 5 : c.book ? 3 : 1)), rand), 1)[0], review: false });
     n--;
   }
 }
@@ -122,13 +121,4 @@ function placeReview(out, card, at) {
   const spots = [...Array(out.length + 1).keys()].filter(i => i > 0).sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
   const spot = spots.find(i => !clashes(i)) ?? spots[0] ?? 0;
   out.splice(spot, 0, { card, review: true });
-}
-
-/** Tidy a Wikipedia intro and cut it at a sentence end. */
-export function cleanExtract(text, max = 320) {
-  const t = String(text ?? '').replace(/\s*\([^()]*\)/g, '').replace(/\s+/g, ' ').replace(/\s+([,.;])/g, '$1').trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max);
-  const end = Math.max(cut.lastIndexOf('. '), cut.endsWith('.') ? cut.length - 1 : -1);
-  return end > 20 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }

@@ -1,7 +1,7 @@
 import { CARDS, TOPICS } from './cards.js';
 import { LESSONS } from './lessons.js';
+import { BOOKS } from './books.js';
 import { art, MOTIFS } from './art.js';
-import { fetchCards } from './wiki.js';
 import { load, save } from './store.js';
 import { parseWeekly } from './weekly-rules.js';
 import { pickBatch, dayKey, addDays, streak, toggleSave, gradeReview, markSeen, markSkipped, markStudied, dueReviews } from './logic.js';
@@ -10,7 +10,6 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const wikiUrl = title => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/’/g, "'").replace(/ /g, '_'))}`;
 
 const READ_MS = 1500;
 let state = load();
@@ -19,8 +18,10 @@ let batchDay = dayKey();
 let warned = false;
 
 const lessons = { ...LESSONS };
+const books = { ...BOOKS };
 let weekly = [];
-const deck = () => [...CARDS, ...weekly, ...state.extra];
+const bookCards = () => Object.entries(books).map(([id, b]) => ({ id: `book-${id}`, topic: b.topic, head: b.title, body: b.idea, art: b.steps[0].art, book: id, added: b.added }));
+const deck = () => [...CARDS, ...weekly, ...bookCards()];
 const findCard = id => deck().find(c => c.id === id);
 
 function update(next) {
@@ -42,9 +43,8 @@ function toast(message) {
 
 const ticks = i => `<span class="ticks" role="img" aria-label="Idea ${i + 1} of ${batch.length}">${batch.map((_, n) => `<i${n <= i ? ' class="on"' : ''}></i>`).join('')}</span>`;
 
-const deeper = card => card.lesson
-  ? `<button class="btn" data-act="lesson" data-lesson="${card.lesson}">${icon('lesson')}Go deeper</button>`
-  : `<a class="btn" data-act="article" href="${wikiUrl(card.wiki)}" target="_blank" rel="noopener">${icon('article')}Read more</a>`;
+const deeper = card => `<button class="btn" data-act="deeper">${card.book ? 'Read the summary' : 'Go deeper'}${icon('next')}</button>`;
+const byline = card => card.book ? `<p class="note">${esc(books[card.book].author)}, ${esc(books[card.book].year)}</p>` : '';
 
 const heart = card => {
   const on = Boolean(state.saved[card.id]);
@@ -58,13 +58,12 @@ function cardHTML({ card, review }, i) {
        <div class="actions" data-step="grade" hidden><button class="btn" data-act="grade" data-ok="1">I remembered</button><button class="btn quiet" data-act="grade">I forgot</button></div>`
     : `<div class="actions">${deeper(card)}${heart(card)}</div>`;
   return `<article class="card" data-topic="${card.topic}" data-id="${esc(card.id)}" data-index="${i}"${review ? ' data-review' : ''}>
-    <header class="card-top"><span>${TOPICS[card.topic]}</span>${ticks(i)}</header>
+    <header class="card-top"><span>${TOPICS[card.topic]}${card.book ? ' book' : ''}</span>${ticks(i)}</header>
     ${art(card.art)}
     <div class="copy">
-      <h2>${esc(card.head)}</h2>
+      <h2>${esc(card.head)}</h2>${byline(card)}
       ${review ? '<p class="body prompt">You saved this one. Say what you remember, then check.</p>' : ''}${answer}
-      ${card.source ? '<p class="note">Text from Wikipedia, CC BY-SA</p>' : ''}
-      ${i === 0 && !state.hinted ? '<p class="note hint">Swipe up for the next idea</p>' : ''}
+      ${i === 0 && !state.hinted ? '<p class="note hint">Swipe left to go deeper, up for the next idea</p>' : ''}
     </div>
     ${actions}
   </article>`;
@@ -132,22 +131,6 @@ function newBatch() {
   feed.innerHTML = batch.map(cardHTML).join('') + stopHTML();
   feed.scrollTop = 0;
   for (const el of feed.children) watcher.observe(el);
-  topUp();
-}
-
-/** When unread cards run low, add some from Wikipedia. Quietly does nothing offline. */
-async function topUp() {
-  const unread = deck().filter(c => !state.seen[c.id]);
-  if (unread.length >= 30 || !navigator.onLine) return;
-  const have = new Set(deck().flatMap(c => [c.id, c.wiki]));
-  const counts = Object.keys(TOPICS).map(t => [t, unread.filter(c => c.topic === t).length]).sort((a, b) => a[1] - b[1]);
-  for (const [topic] of counts.slice(0, 2)) {
-    try {
-      const found = (await fetchCards(topic, have)).slice(0, 15);
-      const keep = state.extra.filter(c => state.saved[c.id] || !state.seen[c.id] || state.seen[c.id] > addDays(dayKey(), -30));
-      update({ ...state, extra: [...keep, ...found].slice(-400) });
-    } catch { return; }
-  }
 }
 
 /* ---------- Weekly additions ---------- */
@@ -155,8 +138,8 @@ async function topUp() {
 const WEEKLY = 'weekly.json';
 const KNOWN = {
   motifs: Object.keys(MOTIFS),
-  lessonTopics: Object.fromEntries(Object.entries(LESSONS).map(([id, l]) => [id, l.topic])),
   headlines: CARDS.map(c => c.head),
+  books: Object.values(BOOKS).map(b => b.title),
 };
 const weeklyStore = () => self.caches?.open('weekly').catch(() => undefined);
 
@@ -166,6 +149,7 @@ async function takeWeekly(res) {
   if (found.cards.length < weekly.length) return false;
   weekly = found.cards;
   Object.assign(lessons, found.lessons);
+  Object.assign(books, found.books);
   return true;
 }
 
@@ -197,8 +181,8 @@ function onAction(e) {
   const holder = el.closest('[data-id]');
   const card = holder && findCard(holder.dataset.id);
   const run = {
-    lesson: () => { if (card) update(markStudied(state, card)); openLesson(el.dataset.lesson); },
-    article: () => { if (card) update(markStudied(state, card)); },
+    deeper: () => goDeeper(card),
+    open: () => openDeck(el.dataset.deck),
     save: () => {
       update(toggleSave(state, card, dayKey()));
       const on = Boolean(state.saved[card.id]);
@@ -226,29 +210,66 @@ function onAction(e) {
   run?.();
 }
 
-/* ---------- Lessons ---------- */
+/* ---------- Swipe left on a card to go deeper ---------- */
+
+function goDeeper(card) {
+  update(markStudied(state, card));
+  if (card.book || card.lesson) openDeck(card.book || card.lesson);
+  else openDeck(null, { topic: card.topic, title: card.head, steps: card.more });
+}
+
+// The card follows the finger. Up and down stays with the browser's own scrolling (touch-action: pan-y).
+let drag = null;
+const dropCard = () => { drag?.el.style.removeProperty('transform'); drag?.el.classList.remove('dragging'); drag = null; };
+feed.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.card[data-id]');
+  // A review stays shut until its answer is showing.
+  if (el && e.isPrimary && !e.target.closest('button') && !$('.body:not(.prompt)', el).hidden) drag = { el, x: e.clientX, y: e.clientY };
+});
+feed.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.on) {
+    if (Math.abs(e.clientY - drag.y) > 12 && Math.abs(e.clientY - drag.y) > Math.abs(dx)) return dropCard();
+    if (dx > -10) return;
+    drag.on = true;
+    drag.el.classList.add('dragging');
+    feed.setPointerCapture(e.pointerId);
+  }
+  drag.el.style.transform = `translateX(${Math.min(0, dx)}px)`;
+});
+feed.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const open = drag.on && e.clientX - drag.x < -50;
+  const card = findCard(drag.el.dataset.id);
+  dropCard();
+  if (open) goDeeper(card);
+});
+feed.addEventListener('pointercancel', dropCard);
+
+/* ---------- Lessons, books and the pages behind a card ---------- */
 
 const dialog = $('#lesson');
-let lessonId = null;
+let deckId = null; // null for the pages behind a card, which have no quiz to record
+const findDeck = id => lessons[id] || books[id];
 
-function openLesson(id) {
-  const l = lessons[id];
-  lessonId = id;
-  const options = l.quiz.options.map((text, i) => ({ text, right: i === l.quiz.answer })).sort(() => Math.random() - 0.5);
-  const total = l.steps.length + 1;
+function openDeck(id, l = findDeck(id)) {
+  deckId = id;
+  const options = l.quiz?.options.map((text, i) => ({ text, right: i === l.quiz.answer })).sort(() => Math.random() - 0.5);
+  const total = l.steps.length + (l.quiz ? 1 : 0);
   dialog.dataset.topic = l.topic;
   dialog.innerHTML = `
     <header class="lesson-top">
       <h2 id="lesson-title">${esc(l.title)}</h2>
-      <button class="btn round quiet" data-go="close" aria-label="Close lesson">${icon('close')}</button>
+      <button class="btn round quiet" data-go="close" aria-label="Close">${icon('close')}</button>
     </header>
     <div class="track" tabindex="-1">
       ${l.steps.map(s => `<section class="step">${art(s.art)}<div class="copy"><h3>${esc(s.head)}</h3><p class="body">${esc(s.text)}</p></div></section>`).join('')}
-      <section class="step quiz">
+      ${l.quiz ? `<section class="step quiz">
         <h3>${esc(l.quiz.q)}</h3>
         <div class="options">${options.map(o => `<button class="option" data-right="${o.right}"><span>${esc(o.text)}</span></button>`).join('')}</div>
         <p class="body verdict" role="status"></p>
-      </section>
+      </section>` : ''}
     </div>
     <footer class="lesson-nav">
       <button class="btn round quiet" data-go="back" aria-label="Previous screen">${icon('back')}</button>
@@ -273,13 +294,22 @@ function openLesson(id) {
   const settle = () => { track.dataset.goal = Math.round(track.scrollLeft / track.clientWidth) || 0; };
   track.addEventListener('scrollend', settle);
   track.addEventListener('pointerdown', settle);
+  // Swiping back past the first screen, or on past the last, closes it.
+  let from = null;
+  track.addEventListener('touchstart', e => { from = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Number(track.dataset.at) }; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - from.x;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 1.5 * Math.abs(e.changedTouches[0].clientY - from.y)) return;
+    const unanswered = $('.option:not(:disabled)', dialog);
+    if ((dx > 0 && from.at === 0) || (dx < 0 && from.at === total - 1 && !unanswered)) dialog.close();
+  });
   show();
   settle();
   track.focus();
 }
 
 function answer(btn) {
-  const { quiz, title } = lessons[lessonId];
+  const { quiz, title, author } = findDeck(deckId);
   const right = btn.dataset.right === 'true';
   for (const o of dialog.querySelectorAll('.option')) {
     o.disabled = true;
@@ -287,9 +317,9 @@ function answer(btn) {
     else if (o === btn) { o.classList.add('wrong'); o.insertAdjacentHTML('beforeend', icon('close')); }
   }
   $('.verdict', dialog).textContent = `${right ? 'Right.' : 'Not quite.'} ${quiz.why}`;
-  const firstTime = !state.lessons[lessonId];
-  update({ ...state, lessons: { ...state.lessons, [lessonId]: { day: dayKey(), right } } });
-  if (firstTime) toast(`Lesson finished: ${title}`);
+  const firstTime = !state.lessons[deckId];
+  update({ ...state, lessons: { ...state.lessons, [deckId]: { day: dayKey(), right } } });
+  if (firstTime) toast(`${author ? 'Book' : 'Lesson'} finished: ${title}`);
 }
 
 dialog.addEventListener('click', e => {
@@ -307,11 +337,17 @@ dialog.addEventListener('click', e => {
 });
 dialog.addEventListener('close', () => {
   if (history.state?.lesson) history.back();
-  if (!$('#stats').hidden) renderStats();
+  if (!$('#library').hidden) renderLibrary();
 });
 addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
 
-/* ---------- Saved and Stats ---------- */
+/* ---------- Library, Saved and Stats ---------- */
+
+const shelf = decks => `<ul class="lessons">${Object.entries(decks).reverse().map(([id, l]) => `<li data-topic="${l.topic}"><button data-act="open" data-deck="${id}"><span>${esc(l.title)}${l.author ? `<small>${esc(l.author)}</small>` : ''}</span>${state.lessons[id] ? `<em>Done${icon('check')}</em>` : icon('next')}</button></li>`).join('')}</ul>`;
+
+function renderLibrary() {
+  $('#library').innerHTML = `<h1 tabindex="-1">Library</h1><h2>Book summaries</h2>${shelf(books)}<h2>Lessons</h2>${shelf(lessons)}`;
+}
 
 function renderSaved() {
   const items = Object.entries(state.saved).map(([id, info]) => ({ card: findCard(id), info })).filter(x => x.card)
@@ -327,21 +363,21 @@ function renderStats() {
   const today = dayKey();
   const run = streak(state.days, today);
   const read = Object.keys(state.seen).length;
-  const done = Object.keys(state.lessons).filter(id => lessons[id]).length;
+  const finished = from => Object.keys(state.lessons).filter(id => from[id]).length;
+  const also = [[finished(lessons), 'lesson'], [finished(books), 'book']].filter(([n]) => n).map(([n, what]) => plural(n, what)).join(' and ');
   const week = [...Array(7).keys()].map(i => addDays(today, i - 6));
   const name = (d, opt) => new Date(`${d}T12:00`).toLocaleDateString('en-US', opt);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('#stats').innerHTML = `<h1 tabindex="-1">${run > 1 ? `${run} days in a row` : run === 1 ? 'Day one. Nice start.' : 'Ready when you are'}</h1>
-    <p class="body">${read ? `You’ve read ${plural(read, 'idea')}${done ? ` and finished ${plural(done, 'lesson')}` : ''}.` : 'Read one idea and your week starts filling in.'}</p>
+    <p class="body">${read ? `You’ve read ${plural(read, 'idea')}${also ? ` and finished ${also}` : ''}.` : 'Read one idea and your week starts filling in.'}</p>
     <ol class="week" aria-label="Ideas read each day this week">${week.map(d => `<li${state.days[d] ? ' class="on"' : ''}${d === today ? ' aria-current="date"' : ''}><span aria-hidden="true">${name(d, { weekday: 'narrow' })}</span><b aria-label="${name(d, { weekday: 'long' })}: ${state.days[d] || 0}">${state.days[d] || 0}</b></li>`).join('')}</ol>
-    <h2>Lessons</h2>
-    <ul class="lessons">${Object.entries(lessons).reverse().map(([id, l]) => `<li data-topic="${l.topic}"><button data-act="lesson" data-lesson="${id}"><span>${esc(l.title)}</span>${state.lessons[id] ? `<em>Done${icon('check')}</em>` : icon('next')}</button></li>`).join('')}</ul>
     ${standalone ? '' : '<h2>Put Ten on your home screen</h2><p class="body">iPhone: open this page in Safari, tap Share, then Add to Home Screen. Android: open the Chrome menu, then Add to Home screen.</p>'}`;
 }
 
 function showTab(tab) {
-  for (const id of ['feed', 'saved', 'stats']) $(`#${id}`).hidden = id !== tab;
+  for (const id of ['feed', 'library', 'saved', 'stats']) $(`#${id}`).hidden = id !== tab;
   for (const b of document.querySelectorAll('nav [data-tab]')) b.toggleAttribute('aria-current', b.dataset.tab === tab);
+  if (tab === 'library') renderLibrary();
   if (tab === 'saved') renderSaved();
   if (tab === 'stats') renderStats();
   if (tab === 'feed') {
