@@ -1,1 +1,616 @@
-{ "cards": [], "lessons": {}, "books": {} }
+{
+  "cards": [
+    {
+      "id": "wk-marshmallow",
+      "topic": "psychology",
+      "head": "The marshmallow test says less than you think",
+      "body": "Preschoolers who waited for a second marshmallow seemed to do better later in life. A larger 2018 study found the link was about half as strong, and it shrank a lot once family background was counted.",
+      "art": "balance",
+      "more": [
+        {
+          "art": "clock",
+          "head": "Where it began",
+          "text": "Walter Mischel’s team at Stanford tested young children in the 1960s and 70s. Follow-ups reported that the children who waited longer scored higher on tests as teenagers."
+        },
+        {
+          "art": "scatter",
+          "head": "The 2018 recheck",
+          "text": "Tyler Watts and colleagues used over 900 children from a national study. The link was about half as big, and fell by roughly two thirds once home background and early ability were counted."
+        },
+        {
+          "art": "door",
+          "head": "What to take from it",
+          "text": "Waiting may partly reflect a child’s circumstances, such as home and money. Other researchers say those controls remove real effects of self-control, so the debate is not settled."
+        }
+      ],
+      "source": "https://journals.sagepub.com/doi/abs/10.1177/0956797618761661",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-ego-depletion",
+      "topic": "psychology",
+      "head": "Willpower may not run out like fuel",
+      "body": "A famous idea said self-control is a tank that drains with use. A 2016 test in 23 labs, with 2,141 people, found an effect near zero. The idea is now disputed, though not fully dead.",
+      "art": "flame",
+      "more": [
+        {
+          "art": "drop",
+          "head": "The original idea",
+          "text": "In 1998, Roy Baumeister’s team reported that people who resisted tempting cookies gave up sooner on a later hard puzzle. They called the drained state ego depletion."
+        },
+        {
+          "art": "crowd",
+          "head": "The big retest",
+          "text": "Twenty-three labs followed one plan, set out in advance. Across 2,141 people, the average effect was tiny, about 0.04 in a standard unit, and consistent with no effect at all."
+        },
+        {
+          "art": "key",
+          "head": "What is left",
+          "text": "A later 12-lab study found a small effect of about 0.10. Some researchers think the idea works with other tasks. Treat “tired willpower” as unproven, though feeling tired is real."
+        }
+      ],
+      "source": "https://research-portal.uu.nl/en/publications/a-multilab-preregistered-replication-of-the-ego-depletion-effect/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-prison-study",
+      "topic": "psychology",
+      "head": "The prison study was less spontaneous",
+      "body": "In 1971, Philip Zimbardo’s student guards turned cruel in a mock prison. Archives reviewed by Thibault Le Texier suggest the guards were coached, so it may show how people follow cues.",
+      "art": "mask",
+      "more": [
+        {
+          "art": "cave",
+          "head": "The famous version",
+          "text": "Students were assigned guard or prisoner roles in a Stanford basement. Zimbardo said the guards became abusive on their own, and the study was stopped after six days."
+        },
+        {
+          "art": "page",
+          "head": "The archive",
+          "text": "Le Texier’s 2019 paper used recordings and notes. It says staff briefed guards on how to act tough, and it found signs that one prisoner’s distress was not genuine."
+        },
+        {
+          "art": "balance",
+          "head": "Why it still matters",
+          "text": "Zimbardo has disputed these claims. Either way, it was one small study with no comparison group. Be careful with any single dramatic experiment, however famous."
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Stanford_prison_experiment",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-dunbar",
+      "topic": "psychology",
+      "head": "Dunbar’s number is a shaky 150",
+      "body": "Robin Dunbar linked primate brain size to group size and estimated that people manage about 150 stable relationships. A 2021 reanalysis argued the estimate is too uncertain to name one number.",
+      "art": "crowd",
+      "more": [
+        {
+          "art": "tree",
+          "head": "Where 150 came from",
+          "text": "In the early 1990s, Dunbar compared brain size and group size across primates, then extended the line to humans. The result landed near 150."
+        },
+        {
+          "art": "scatter",
+          "head": "The challenge",
+          "text": "In 2021, Johan Lind and Patrik Lindenfors said the plausible range was too wide for any single number. Others note that brain size may track diet as well as social life."
+        },
+        {
+          "art": "net",
+          "head": "A looser way to use it",
+          "text": "Dunbar defends the core link between brain size and group size. A fair reading: closeness comes in layers and people have limits, but there is no exact cap of 150."
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8103230",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-mental-accounts",
+      "topic": "money",
+      "head": "We label money, then obey the labels",
+      "body": "Richard Thaler, who won the 2017 economics Nobel, called it mental accounting. We sort money into “bonus”, “rent” or “fun” and treat each pile differently, though a dollar is a dollar.",
+      "art": "blocks",
+      "more": [
+        {
+          "art": "coins",
+          "head": "House money",
+          "text": "People take bigger risks with a recent win than with their paycheck. Thaler called it the house money effect: a loss hurts less when you still feel ahead."
+        },
+        {
+          "art": "door",
+          "head": "Labels can help",
+          "text": "A jar for holiday gifts keeps that money from drifting elsewhere. The mistake is letting a label override the plain total of what you have and what you owe."
+        },
+        {
+          "art": "lens",
+          "head": "A quick test",
+          "text": "Ask: if this money had come from somewhere else, would I choose the same? If not, the label may be steering you. This is a way to think, not a tip on what to buy."
+        }
+      ],
+      "source": "https://www.nobelprize.org/prizes/economic-sciences/2017/popular-information/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-baumol",
+      "topic": "money",
+      "head": "Some jobs get pricier without getting faster",
+      "body": "A string quartet needs the same four players and the same time it did in Beethoven’s day, yet players earn more now, because pay follows other jobs. Economists William Baumol and William Bowen described this in 1966.",
+      "art": "pillars",
+      "more": [
+        {
+          "art": "chain",
+          "head": "The mechanism",
+          "text": "Where machines make workers more productive, pay rises. Other sectors must raise pay too or lose staff, even if their output per hour hardly changes. So their costs climb."
+        },
+        {
+          "art": "pie",
+          "head": "Where people see it",
+          "text": "Economists often use the idea to explain why services such as education, health care and live arts tend to rise in price faster than goods like televisions."
+        },
+        {
+          "art": "split",
+          "head": "A limit",
+          "text": "There is debate about which sectors are really stuck. Some economists think health care and teaching have more room for efficiency than the theory suggests. A quartet does not."
+        }
+      ],
+      "source": "https://cepr.org/voxeu/columns/how-william-baumol-created-cultural-economics",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-income-happiness",
+      "topic": "money",
+      "head": "Does more money keep raising happiness?",
+      "body": "A 2023 study by Matthew Killingsworth, Daniel Kahneman and Barbara Mellers found that for most people happiness keeps rising with income. For an unhappy minority, it levels off.",
+      "art": "curve",
+      "more": [
+        {
+          "art": "bars",
+          "head": "Two earlier answers",
+          "text": "In 2010, Kahneman and Angus Deaton found that daily mood stopped improving above about $75,000 a year. Killingsworth’s later data showed no plateau. The two results seemed to clash."
+        },
+        {
+          "art": "overlap",
+          "head": "The joint answer",
+          "text": "The authors proposed a mix. Most people gain steadily, but an unhappy minority, perhaps around 15 percent, stops gaining once income passes roughly $100,000."
+        },
+        {
+          "art": "eye",
+          "head": "Not the last word",
+          "text": "A 2024 reanalysis argued a plateau does exist overall, near $200,000. Income also travels with health and free time. This describes averages, not any one person."
+        }
+      ],
+      "source": "https://www.sciencedaily.com/releases/2023/03/230306163006.htm",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-endowment",
+      "topic": "money",
+      "head": "Owning a mug makes it worth more to you",
+      "body": "In a 1990 experiment by Kahneman, Knetsch and Thaler, students given a mug asked for more than twice what other students would pay. Merely owning it raised its value to them.",
+      "art": "coins",
+      "more": [
+        {
+          "art": "door",
+          "head": "Why trades stalled",
+          "text": "If mugs had been handed out at random, about half should have changed hands. Far fewer did, because owners wanted more than buyers would pay."
+        },
+        {
+          "art": "balance",
+          "head": "Loss aversion",
+          "text": "A common explanation is that giving something up feels like a loss, and losses weigh more than gains. Later studies suggest the effect can arise for other reasons too, so the cause is debated."
+        },
+        {
+          "art": "key",
+          "head": "Using it",
+          "text": "Before you sell something you love, or decide whether to keep it, picture someone else owning it and ask what you would pay. That can cool the bias."
+        }
+      ],
+      "source": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-antikythera",
+      "topic": "history",
+      "head": "A Greek gear machine sank with a ship",
+      "body": "In 1901, divers recovered a corroded lump from a wreck near the island of Antikythera. Inside were bronze gears that modeled the Sun, Moon and eclipses, made around 2,000 years ago.",
+      "art": "clock",
+      "more": [
+        {
+          "art": "moon",
+          "head": "What it did",
+          "text": "Turning a crank moved pointers for the Sun and Moon and showed the Moon’s phases. Dials at the back tracked a calendar and eclipses. It even followed the Moon’s uneven speed."
+        },
+        {
+          "art": "hill",
+          "head": "How old it is",
+          "text": "Estimates put it in the second or first century BCE, and the wreck at about 60 BCE. No other device this complex survives from that age."
+        },
+        {
+          "art": "lens",
+          "head": "Still being solved",
+          "text": "The device broke into fragments, and researchers have used X-ray scans to work out its gears. Parts of its design, and who built it, are still debated."
+        }
+      ],
+      "source": "https://www.smithsonianmag.com/science-nature/old-world-high-tech-141284744/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-eratosthenes",
+      "topic": "history",
+      "head": "Eratosthenes measured Earth with a shadow",
+      "body": "Around 240 BCE, he compared noon shadows in two Egyptian cities and got a circumference of 250,000 stadia. No one is sure how long his stadion was, so how close he came is unclear.",
+      "art": "sun",
+      "more": [
+        {
+          "art": "stars",
+          "head": "The idea",
+          "text": "At noon on the summer solstice, the Sun stood overhead at Syene, but a stick in Alexandria cast a shadow of about 7.2 degrees, one fiftieth of a full circle."
+        },
+        {
+          "art": "pie",
+          "head": "The math",
+          "text": "If 7.2 degrees is a fiftieth of a circle, then the distance between the cities, about 5,000 stadia, is a fiftieth of Earth’s circumference. So he multiplied by 50."
+        },
+        {
+          "art": "target",
+          "head": "How good was it",
+          "text": "Depending on the stadion’s length, his answer runs from near exact to roughly 15 percent too big. The cities are not due north and south either. The method was brilliant anyway."
+        }
+      ],
+      "source": "https://aps.org/publications/apsnews/200606/history.cfm",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-great-stink",
+      "topic": "history",
+      "head": "A smell pushed London to build sewers",
+      "body": "In the hot summer of 1858, the sewage-filled Thames stank so badly that Parliament acted. Engineer Joseph Bazalgette’s sewer network, finished in 1875, carried waste away from the city.",
+      "art": "river",
+      "more": [
+        {
+          "art": "sun",
+          "head": "The summer of 1858",
+          "text": "Parliament sits by the river. Staff held handkerchiefs to their faces, and Benjamin Disraeli called the Thames a “Stygian pool”. MPs rushed through money for a new sewer system."
+        },
+        {
+          "art": "route",
+          "head": "The system",
+          "text": "Bazalgette’s brick-lined tunnels carried sewage past the city to pumping stations on its outskirts. Much of the network is still in use today."
+        },
+        {
+          "art": "map",
+          "head": "A twist",
+          "text": "Many people then blamed disease on bad air, not water. The stink led to a fix that also removed the real cause. Sources credit it with sparing most of London from cholera in 1866."
+        }
+      ],
+      "source": "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-christmas-truce",
+      "topic": "history",
+      "head": "Soldiers did stop fighting on Christmas 1914",
+      "body": "On the Western Front in December 1914, British and German soldiers agreed informal truces, swapped small gifts and buried their dead. The famous football match is far less well documented.",
+      "art": "door",
+      "more": [
+        {
+          "art": "echo",
+          "head": "How it began",
+          "text": "Letters describe carols sung from the trenches and men meeting in no man’s land. Generals did not order it, and it did not happen everywhere. Fighting went on in places."
+        },
+        {
+          "art": "ring",
+          "head": "The football question",
+          "text": "Some men kicked a ball about, and one German lieutenant’s letter tells of a 3-2 win. Historians find little first-hand proof of an organized match with teams and a referee."
+        },
+        {
+          "art": "spot",
+          "head": "What happened next",
+          "text": "The fighting resumed within days. Commanders later moved to stop such truces. The episode shows how ordinary soldiers on opposing sides could still see each other as people."
+        }
+      ],
+      "source": "https://www.iwm.org.uk/history/the-christmas-truce-of-1914",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-mitochondria",
+      "topic": "science",
+      "head": "Your cells carry ancient captured bacteria",
+      "body": "Mitochondria, the parts of your cells that make energy, began as free-living bacteria swallowed by a larger cell over a billion years ago. They still keep their own small loop of DNA.",
+      "art": "cell",
+      "more": [
+        {
+          "art": "page",
+          "head": "A hard sell",
+          "text": "Lynn Margulis argued this in a 1967 paper, after about fifteen journals rejected it. Her point: these parts looked like bacteria and divided like bacteria."
+        },
+        {
+          "art": "key",
+          "head": "The DNA evidence",
+          "text": "In the early 1980s, genetic work showed mitochondrial DNA differs from the DNA in the nucleus and resembles that of some bacteria. The idea then became mainstream."
+        },
+        {
+          "art": "split",
+          "head": "A limit",
+          "text": "Margulis also proposed that other cell parts, such as whip-like tails, came from bacteria. The evidence for that is weak. Being right once did not make her right on everything."
+        }
+      ],
+      "source": "https://evolution.berkeley.edu/the-history-of-evolutionary-thought/1900-to-present/endosymbiosis-lynn-margulis",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-microbe-count",
+      "topic": "science",
+      "head": "You have about as many microbes as cells",
+      "body": "The old claim that bacteria outnumber your cells ten to one is wrong. A 2016 estimate found about 38 trillion bacteria and 30 trillion human cells in a typical adult, a ratio near one to one.",
+      "art": "pie",
+      "more": [
+        {
+          "art": "decay",
+          "head": "Where 10 to 1 came from",
+          "text": "It traces to a rough 1972 estimate by Thomas Luckey. People repeated it for decades, until Ron Sender, Shai Fuchs and Ron Milo rechecked the math."
+        },
+        {
+          "art": "grid",
+          "head": "The new count",
+          "text": "They estimated roughly 30 trillion human cells and 38 trillion bacteria, most of the bacteria in the gut. The uncertainty is large, about 25 percent either way."
+        },
+        {
+          "art": "bubble",
+          "head": "Why it matters less",
+          "text": "Bacteria are tiny, so together they weigh only a few hundred grams. Gut microbes still matter for digestion and health, just not because of a huge headcount."
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/4991899",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-waggle-dance",
+      "topic": "science",
+      "head": "Honeybees give directions by dancing",
+      "body": "A forager bee that finds flowers returns and waggles in a figure eight. The angle of her run shows direction, and its length shows distance. Karl von Frisch decoded it and shared a 1973 Nobel Prize.",
+      "art": "route",
+      "more": [
+        {
+          "art": "clock",
+          "head": "Reading the dance",
+          "text": "Inside the dark hive, the dance happens on an upright comb. Straight up means toward the Sun. An angle to the right of up means the same angle to the right of the Sun."
+        },
+        {
+          "art": "bars",
+          "head": "Distance",
+          "text": "The longer the waggle run lasts, the farther away the flowers are. Other bees follow along, then fly out to search near the spot described."
+        },
+        {
+          "art": "eye",
+          "head": "Not everyone agreed",
+          "text": "Some scientists doubted that bees used the dance and thought smell did the work. Later experiments, including ones with a model bee, supported the dance."
+        }
+      ],
+      "source": "https://www.nobelprize.org/prizes/medicine/1973/press-release/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-ozone-recovery",
+      "topic": "science",
+      "head": "The ozone hole is slowly healing",
+      "body": "A 1987 treaty, the Montreal Protocol, phased out chemicals that thinned the ozone layer. A 2022 UN-backed report projected recovery to 1980 levels over Antarctica around 2066 if the rules hold.",
+      "art": "umbrella",
+      "more": [
+        {
+          "art": "drop",
+          "head": "The problem",
+          "text": "Chlorine from chemicals such as CFCs, once common in fridges and spray cans, breaks apart ozone high above Earth. The thinning over Antarctica was reported in 1985."
+        },
+        {
+          "art": "pillars",
+          "head": "The fix",
+          "text": "Every country joined the treaty, which is rare. About 99 percent of the banned substances have been phased out. The cleanup shows nations can act on a shared warning."
+        },
+        {
+          "art": "hill",
+          "head": "Not finished",
+          "text": "Recovery is slow because the chemicals linger for decades. The 2022 report expects 2040 for most of the world, 2045 for the Arctic and 2066 for Antarctica."
+        }
+      ],
+      "source": "https://www.nbcnews.com/science/environment/un-says-ozone-layer-slowly-healing-hole-mend-2066-rcna64927",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-pascal-wager",
+      "topic": "philosophy",
+      "head": "Pascal bet on God. Is it a good bet?",
+      "body": "Blaise Pascal argued that if you can’t be sure God exists, believing is the smart bet: little to lose, and a huge reward if right. Critics ask which god, and whether belief can be chosen.",
+      "art": "coins",
+      "more": [
+        {
+          "art": "balance",
+          "head": "The setup",
+          "text": "The idea comes from notes found after Pascal’s death and printed in 1670 as the Pensées. It treats belief like a choice with payoffs, an early use of probability thinking."
+        },
+        {
+          "art": "crowd",
+          "head": "Many gods",
+          "text": "The best-known objection: nothing says which god to bet on. Many religions promise rewards or punishments, so the same reasoning could point in many directions at once."
+        },
+        {
+          "art": "door",
+          "head": "Can you choose to believe?",
+          "text": "Another doubt is whether belief works by choice. Pascal suggested acting as believers do and hoping belief would follow. Many people find that unconvincing."
+        }
+      ],
+      "source": "https://plato.stanford.edu/entries/pascal-wager/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-epicurus-death",
+      "topic": "philosophy",
+      "head": "Epicurus said death is nothing to us",
+      "body": "While you exist, death is not here. When death is here, you do not exist. Epicurus argued there is nothing to feel, so fearing it makes no sense. Many philosophers disagree.",
+      "art": "moon",
+      "more": [
+        {
+          "art": "key",
+          "head": "His argument",
+          "text": "In his Letter to Menoeceus, Epicurus held that good and bad exist only in sensation. Death ends sensation, so for the one who dies, it is neither good nor bad."
+        },
+        {
+          "art": "halves",
+          "head": "The mirror",
+          "text": "The Roman poet Lucretius added a twist. You did not mind the endless time before you were born, so why mind the time after? Critics say the two differ: only one takes your future."
+        },
+        {
+          "art": "pendulum",
+          "head": "The case against",
+          "text": "Many think death is bad because it deprives you of good things you would have had. Which view holds up is one of the oldest open fights in philosophy."
+        }
+      ],
+      "source": "https://classics.mit.edu/Epicurus/menoec.1b.txt",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-gettier",
+      "topic": "philosophy",
+      "head": "Gettier broke the definition of knowledge",
+      "body": "For centuries, knowing was said to be a justified true belief. In 1963, Edmund Gettier published a three-page paper showing cases where you have all three and still do not know.",
+      "art": "page",
+      "more": [
+        {
+          "art": "pillars",
+          "head": "The old definition",
+          "text": "To know something, you must believe it, it must be true, and you need good reasons. Plato explored this idea, and it felt tidy for a very long time."
+        },
+        {
+          "art": "clock",
+          "head": "A stopped-clock case",
+          "text": "Bertrand Russell offered a case of this kind. You glance at a clock that stopped exactly 12 hours ago and read the right time. Your belief is true and reasoned, but only by luck."
+        },
+        {
+          "art": "door",
+          "head": "Still unsolved",
+          "text": "Philosophers have tried adding a fourth condition for decades, such as that your belief must “track” the truth. No fix has won general agreement."
+        }
+      ],
+      "source": "https://iep.utm.edu/gettier/",
+      "added": "2026-12-20"
+    },
+    {
+      "id": "wk-euthyphro",
+      "topic": "philosophy",
+      "head": "Is something good because the gods say so?",
+      "body": "In Plato’s Euthyphro, Socrates asks whether the gods love the pious because it is pious, or whether it is pious because they love it. Either answer causes trouble for ethics based on a god’s will.",
+      "art": "arch",
+      "more": [
+        {
+          "art": "hill",
+          "head": "The first horn",
+          "text": "If something is good only because the gods command it, goodness looks arbitrary. They could have called cruelty good, and it would have been."
+        },
+        {
+          "art": "steps",
+          "head": "The second horn",
+          "text": "If the gods command it because it is already good, then goodness exists apart from them. You could then ask what makes it good without mentioning any god."
+        },
+        {
+          "art": "route",
+          "head": "Ways out",
+          "text": "Some thinkers say goodness is part of God’s nature, so it is neither arbitrary nor outside God. Critics say this only moves the question back. The dialogue itself ends without an answer."
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Euthyphro_dilemma",
+      "added": "2026-12-20"
+    }
+  ],
+  "lessons": {
+    "wk-read-study": {
+      "topic": "science",
+      "title": "How to read a study headline",
+      "steps": [
+        {
+          "art": "lens",
+          "head": "One study is a clue",
+          "text": "A headline often reports a single study. Any one study can be wrong by chance, so the first question is whether other teams have found the same thing."
+        },
+        {
+          "art": "crowd",
+          "head": "Look at the size",
+          "text": "Small groups give noisy results. A claim from twenty students tells you much less than one from thousands of people, especially if the effect is small."
+        },
+        {
+          "art": "chain",
+          "head": "Link is not cause",
+          "text": "People who carry lighters get lung cancer more often. The lighter is not the cause. Smoking explains both. Random experiments are better at showing cause."
+        },
+        {
+          "art": "echo",
+          "head": "Ask if it repeated",
+          "text": "In 2015, a team reran 100 psychology studies. Of the originals, 97 had significant results. Of the repeats, only 36 did. Trust results that others have repeated."
+        }
+      ],
+      "quiz": {
+        "q": "A headline reports one small study with a surprising result. What is the best response?",
+        "options": [
+          "Accept it, because it was published",
+          "Treat it as a clue and look for repeats",
+          "Reject it, because it is surprising"
+        ],
+        "answer": 1,
+        "why": "One small study can be a fluke. Results that other teams repeat deserve far more trust."
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    }
+  },
+  "books": {
+    "wk-kuhn-revolutions": {
+      "topic": "science",
+      "title": "The Structure of Scientific Revolutions",
+      "author": "Thomas S. Kuhn",
+      "year": 1962,
+      "idea": "Kuhn argued that science does not grow in a straight line. Long calm stretches are broken by sudden shifts in how a whole field sees the world, and that changed how people think about progress.",
+      "steps": [
+        {
+          "art": "hill",
+          "head": "Science moves in jumps",
+          "text": "Kuhn, a physicist turned historian, saw that science rarely piles up facts one by one. Long steady periods are cut short by rare, sharp changes in the whole picture."
+        },
+        {
+          "art": "grid",
+          "head": "Normal science",
+          "text": "Most scientists work inside a shared framework Kuhn called a paradigm. It tells them which questions matter and what a good answer looks like. Their work is puzzle solving."
+        },
+        {
+          "art": "scatter",
+          "head": "Anomalies pile up",
+          "text": "Sometimes results do not fit. At first they are set aside as errors. Over time the misfits grow, and confidence in the framework starts to slip."
+        },
+        {
+          "art": "volcano",
+          "head": "Crisis and revolution",
+          "text": "When trouble deepens, rival frameworks appear. If one wins over the field, a revolution follows, as when the Sun replaced the Earth at the center of astronomy."
+        },
+        {
+          "art": "prism",
+          "head": "Different ways of seeing",
+          "text": "Kuhn said people on opposite sides of a revolution can talk past each other, since they use terms differently. That claim of incommensurability is the most argued part."
+        },
+        {
+          "art": "balance",
+          "head": "Fair criticism",
+          "text": "Critics said the word paradigm was used loosely, and that the book makes science sound like fashion. Kuhn later narrowed the term and denied that science is irrational."
+        }
+      ],
+      "quiz": {
+        "q": "In Kuhn’s account, what is “normal science”?",
+        "options": [
+          "Work that overturns the current framework",
+          "Puzzle solving within a shared framework",
+          "Casual guesses before real research begins"
+        ],
+        "answer": 1,
+        "why": "Normal science is everyday research inside an accepted framework. Revolutions come only when anomalies build up and the framework fails."
+      },
+      "source": "https://plato.stanford.edu/entries/thomas-kuhn/",
+      "added": "2026-12-20"
+    }
+  }
+}
