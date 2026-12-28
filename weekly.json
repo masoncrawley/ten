@@ -519,6 +519,526 @@
       ],
       "source": "https://en.wikipedia.org/wiki/Euthyphro_dilemma",
       "added": "2026-12-20"
+    },
+    {
+      "id": "wk-power-pose",
+      "topic": "psychology",
+      "head": "Power posing didn’t hold up",
+      "body": "A 2010 study said standing like a winner for two minutes changed hormones and risk-taking. A bigger 2015 study found no such change. People did say they felt more powerful.",
+      "art": "mask",
+      "more": [
+        {
+          "art": "lens",
+          "head": "Where it came from",
+          "text": "Dana Carney, Amy Cuddy and Andy Yap tested 42 people in 2010. Expansive poses were linked to more testosterone, less cortisol and bolder bets. The idea went viral."
+        },
+        {
+          "art": "scatter",
+          "head": "What happened next",
+          "text": "Later teams with larger groups could not find the hormone or risk effects. In 2016 Carney said she no longer believes the effect is real. Cuddy still defends the feeling-of-power part."
+        },
+        {
+          "art": "key",
+          "head": "What to take from it",
+          "text": "Standing tall is harmless, and it may lift your mood a little. Just don’t count on it to change your body chemistry or your odds before an interview."
+        }
+      ],
+      "source": "https://doi.org/10.1177/0956797614553946",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-learning-styles",
+      "topic": "psychology",
+      "head": "Teaching to your “style” doesn’t help",
+      "body": "Many people say they are visual or auditory learners. Yet tests of matching lessons to each person’s style have mostly found no learning gain. The subject matters more.",
+      "art": "grid",
+      "more": [
+        {
+          "art": "head",
+          "head": "A popular belief",
+          "text": "Surveys show most teachers and students believe in learning styles. People do hold real preferences about how they like to be taught. That part is not in doubt."
+        },
+        {
+          "art": "scatter",
+          "head": "The test that failed",
+          "text": "A 2008 review by Pashler and colleagues asked for one result: styles X and Y each learn best from their own method. Almost no well-run study found it."
+        },
+        {
+          "art": "key",
+          "head": "What works instead",
+          "text": "Match the method to the material. Maps help with geography, and sounds help with music. Mixing words with pictures can help almost anyone."
+        }
+      ],
+      "source": "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-hindsight",
+      "topic": "psychology",
+      "head": "After the fact, you “knew it all along”",
+      "body": "Once you know how something turned out, it feels like it was predictable. In a 1975 study, people misremembered their own earlier guesses as closer to the truth.",
+      "art": "eye",
+      "more": [
+        {
+          "art": "route",
+          "head": "The Nixon study",
+          "text": "Baruch Fischhoff and Ruth Beyth asked people to rate the odds of events on Nixon’s 1972 trips to China and Russia. Later they asked them to recall their ratings."
+        },
+        {
+          "art": "balance",
+          "head": "What they found",
+          "text": "People remembered giving higher odds to what actually happened. The past seemed more obvious than it had been when it was still the future."
+        },
+        {
+          "art": "key",
+          "head": "A simple guard",
+          "text": "Write your prediction down before you know the result. Then you can judge your own thinking honestly, and learn from misses instead of rewriting them."
+        }
+      ],
+      "source": "https://doi.org/10.1016/0030-5073(75)90002-1",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-planning-fallacy",
+      "topic": "psychology",
+      "head": "We guess a task takes less time than it does",
+      "body": "Students asked how long their senior thesis would take said about 34 days on average. It took about 56. The pattern is called the planning fallacy.",
+      "art": "clock",
+      "more": [
+        {
+          "art": "lens",
+          "head": "Where the name came from",
+          "text": "Daniel Kahneman and Amos Tversky named it in 1979. Their point was that we picture the best-case plan and skip the delays that nearly always show up."
+        },
+        {
+          "art": "steps",
+          "head": "The thesis numbers",
+          "text": "In 1994, Roger Buehler and colleagues asked 37 students for estimates. Even their worst-case guesses were often too short, and only about 30 percent finished on time."
+        },
+        {
+          "art": "key",
+          "head": "How to fix it",
+          "text": "Look at how long similar jobs took you before. Break the task into small steps and add time to each. Asking someone else to guess helps too."
+        }
+      ],
+      "source": "https://doi.org/10.1037/0022-3514.67.3.366",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-default-saving",
+      "topic": "money",
+      "head": "The default choice often becomes the choice",
+      "body": "When a company enrolled new hires in its retirement plan automatically, many more people saved. They could opt out. Most simply never did.",
+      "art": "door",
+      "more": [
+        {
+          "art": "clock",
+          "head": "The famous case",
+          "text": "Brigitte Madrian and Dennis Shea studied one large firm in the 1990s. After it switched to automatic sign-up, participation among new hires rose by about 48 points."
+        },
+        {
+          "art": "anchor",
+          "head": "Why it works",
+          "text": "Changing a default takes effort, and most of us are busy. We also tend to read a preset choice as a quiet hint about what is normal."
+        },
+        {
+          "art": "balance",
+          "head": "A catch",
+          "text": "Many people also stayed at the low starting savings rate the company picked. A default helps people start. It can also keep them from doing more."
+        }
+      ],
+      "source": "https://doi.org/10.1162/003355301753265543",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-save-tomorrow",
+      "topic": "money",
+      "head": "Promising to save later makes saving easier",
+      "body": "A plan let workers commit to raising their savings with each future pay rise. Savings rose from 3.5 percent to 13.6 percent of pay in about 40 months.",
+      "art": "steps",
+      "more": [
+        {
+          "art": "lens",
+          "head": "The idea",
+          "text": "Richard Thaler and Shlomo Benartzi built it on a simple fact: cutting pay today hurts, but giving up part of a future raise hurts far less."
+        },
+        {
+          "art": "curve",
+          "head": "The result",
+          "text": "In their 2004 study, 78 percent of workers offered the plan joined. Most stayed in as their contributions stepped up with each raise."
+        },
+        {
+          "art": "oddone",
+          "head": "A fair caution",
+          "text": "People who chose to join may have been more eager savers to begin with. The result is encouraging, but it does not prove the plan works for everyone."
+        }
+      ],
+      "source": "https://doi.org/10.1086/380085",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-minimum-payment",
+      "topic": "money",
+      "head": "Minimum payments can drag on for years",
+      "body": "Say you owe $3,000 on a card at 20 percent interest and pay a flat $60 a month. It would take about nine years and cost roughly $6,500 in total.",
+      "art": "pyramid",
+      "more": [
+        {
+          "art": "drop",
+          "head": "Where the money goes",
+          "text": "Each month the lender adds interest first. On that $3,000, the first month’s interest is about $50, so a $60 payment barely touches what you borrowed."
+        },
+        {
+          "art": "bars",
+          "head": "Small changes, big gap",
+          "text": "Pay $150 a month instead and the debt clears in about two years, costing roughly $3,700. A bit more per month saves a lot of interest."
+        },
+        {
+          "art": "key",
+          "head": "Read the fine print",
+          "text": "Real card minimums are often a percentage of the balance, so they shrink as you pay. This example uses a fixed amount to keep the math clear."
+        }
+      ],
+      "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-minimum-payment-en-9/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-gamblers-fallacy",
+      "topic": "money",
+      "head": "A long streak does not make a reversal due",
+      "body": "In 1913, a Monte Carlo roulette wheel landed on black 26 times in a row. Gamblers kept betting red, sure it was due. The wheel had no memory.",
+      "art": "wave",
+      "more": [
+        {
+          "art": "coins",
+          "head": "The night in Monte Carlo",
+          "text": "The story goes that bets against black piled up after about 15 spins. Accounts differ on how much was lost, but the streak itself is well known."
+        },
+        {
+          "art": "grid",
+          "head": "Why it fails",
+          "text": "Each spin is independent. The chance of red on the next spin is the same as it was on the first. A fair wheel can’t correct itself."
+        },
+        {
+          "art": "key",
+          "head": "Beyond casinos",
+          "text": "The same trap shows up when people think a stock is “due” to rise after a fall. Past results do not owe you a turn."
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gambler%27s_fallacy",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-dancing-plague",
+      "topic": "history",
+      "head": "In 1518, a town danced and could not stop",
+      "body": "In July 1518, a woman began dancing in a Strasbourg street. Within weeks, dozens or more joined her. Doctors and officials tried hard to stop it.",
+      "art": "route",
+      "more": [
+        {
+          "art": "map",
+          "head": "What the records say",
+          "text": "Chronicles name Frau Troffea as the first dancer. Estimates of how many joined run from about 50 to 400. Some accounts say several died."
+        },
+        {
+          "art": "flame",
+          "head": "What caused it?",
+          "text": "Moldy rye (ergot) was once blamed, but it is unlikely to make people dance for days. Historian John Waller argues for mass stress during famine and disease."
+        },
+        {
+          "art": "key",
+          "head": "What officials did",
+          "text": "Leaders first thought more dancing would cure it, and hired musicians. Later they cleared the hall and sent dancers to a shrine. Nobody knows for sure what ended it."
+        }
+      ],
+      "source": "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-zimmermann",
+      "topic": "history",
+      "head": "A coded telegram helped pull America into war",
+      "body": "In January 1917, Germany secretly proposed an alliance with Mexico against the United States. British codebreakers read the message. When it leaked, public anger grew.",
+      "art": "key",
+      "more": [
+        {
+          "art": "lens",
+          "head": "What it said",
+          "text": "German foreign minister Arthur Zimmermann offered Mexico help to win back lost territory if the US entered the war. The message was only 186 words long."
+        },
+        {
+          "art": "route",
+          "head": "How Britain used it",
+          "text": "Codebreakers in Room 40 decoded it, then hid how they got it. A copy obtained in Mexico City let them show it to the US without revealing the secret."
+        },
+        {
+          "art": "balance",
+          "head": "One cause among many",
+          "text": "It reached US papers in March 1917, and war was declared in April. Germany’s renewed submarine attacks mattered too. The telegram added fuel, not the whole fire."
+        }
+      ],
+      "source": "https://www.archives.gov/milestone-documents/zimmermann-telegram",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-arkhipov",
+      "topic": "history",
+      "head": "One officer said no to a nuclear torpedo",
+      "body": "In October 1962, a Soviet submarine was under attack near Cuba and carried a nuclear torpedo. Reports say that Vasily Arkhipov refused to approve firing it.",
+      "art": "ship",
+      "more": [
+        {
+          "art": "sun",
+          "head": "The pressure below",
+          "text": "B-59 had lost contact with Moscow, and US ships were dropping practice depth charges to force it up. Inside, it was hot, and the crew was worn out."
+        },
+        {
+          "art": "pillars",
+          "head": "Why his vote counted",
+          "text": "Launching reportedly needed the captain, the political officer and Arkhipov all to agree. Two were said to favor firing. He objected, and the sub surfaced."
+        },
+        {
+          "art": "oddone",
+          "head": "Details are disputed",
+          "text": "Accounts differ on how close the crew came and whether the torpedo was armed. The one thing most sources share is that no weapon was fired."
+        }
+      ],
+      "source": "https://nsarchive.gwu.edu/node/4005",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-mansa-musa",
+      "topic": "history",
+      "head": "One king’s trip may have moved gold prices",
+      "body": "In 1324, Mali’s ruler Mansa Musa traveled to Mecca with huge amounts of gold. Writers say the price of gold in Cairo fell after he spent it there.",
+      "art": "coins",
+      "more": [
+        {
+          "art": "map",
+          "head": "A long journey",
+          "text": "Musa crossed the Sahara with a large caravan and stopped in Cairo on his way. He gave away and spent so much gold that people talked about it for years."
+        },
+        {
+          "art": "decay",
+          "head": "The price drop",
+          "text": "A Cairo writer, al-Umari, reported that gold lost value and stayed low. That account was written about a decade later, and some other writers also noted a fall."
+        },
+        {
+          "art": "oddone",
+          "head": "How long it lasted",
+          "text": "The claim of a twelve-year slump rests on one source. Some historians doubt it. The visit and a drop are well supported. The long-term damage is not."
+        }
+      ],
+      "source": "https://worldhistorycommons.org/al-umaris-account-mansa-musas-visit-cairo",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-carrington",
+      "topic": "science",
+      "head": "A solar storm once set telegraphs on fire",
+      "body": "In September 1859, a huge burst from the Sun hit Earth. Telegraph operators got shocks, and some sparks set paper alight. Auroras glowed far from the poles.",
+      "art": "sun",
+      "more": [
+        {
+          "art": "lens",
+          "head": "Spotted first",
+          "text": "Richard Carrington and Richard Hodgson each saw a bright flash on the Sun on September 1, 1859. Less than a day later, the storm struck."
+        },
+        {
+          "art": "wave",
+          "head": "What it did",
+          "text": "Some operators sent messages with the power switched off, running on the storm alone. The sky glowed red and green as far south as the Caribbean."
+        },
+        {
+          "art": "key",
+          "head": "Why we still care",
+          "text": "A storm like that today could harm power grids and satellites. Scientists estimate events of that size are rare, perhaps one in several centuries."
+        }
+      ],
+      "source": "https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-mpemba",
+      "topic": "science",
+      "head": "Hot water freezing faster is still argued over",
+      "body": "Some people swear that hot water freezes before cold. This is called the Mpemba effect. Careful tests disagree, and scientists are still arguing about it.",
+      "art": "drop",
+      "more": [
+        {
+          "art": "lens",
+          "head": "Where the name comes from",
+          "text": "In 1963, Tanzanian student Erasto Mpemba noticed hot ice-cream mix freezing sooner. Physicist Denis Osborne later helped test the claim with him."
+        },
+        {
+          "art": "scatter",
+          "head": "The dispute",
+          "text": "A 2016 study by Burridge and Linden found no clear sign of it. Critics said that test stopped at 0 degrees and skipped the freezing step itself."
+        },
+        {
+          "art": "oddone",
+          "head": "Where it stands",
+          "text": "Later work found hints of it only under particular conditions, such as rough container walls. So the effect may be real, but it is not a general rule."
+        }
+      ],
+      "source": "https://doi.org/10.1038/srep37665",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-slime-mold",
+      "topic": "science",
+      "head": "A brain-free slime mold plans rail networks",
+      "body": "In 2010, researchers put oat flakes where cities around Tokyo sit. A slime mold spread out and linked them in a network much like the real rail system.",
+      "art": "net",
+      "more": [
+        {
+          "art": "cell",
+          "head": "What it is",
+          "text": "Physarum is a single giant cell, not a plant or animal. It has no brain or nerves, yet it finds food and moves toward it."
+        },
+        {
+          "art": "route",
+          "head": "How it plans",
+          "text": "It sends out tubes in all directions. Tubes that carry more food thicken, and unused ones fade. What remains is a short, well-linked network."
+        },
+        {
+          "art": "key",
+          "head": "Why scientists care",
+          "text": "Atsushi Tero’s team found its networks matched the rail system in efficiency and resilience. It suggests simple rules can solve hard design problems."
+        }
+      ],
+      "source": "https://doi.org/10.1126/science.1177894",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-iridium",
+      "topic": "science",
+      "head": "A thin layer of clay hinted at an asteroid",
+      "body": "In 1980, Luis and Walter Alvarez found far more iridium than usual in a thin clay layer from the day the dinosaurs’ reign ended. Iridium is rare in Earth’s crust.",
+      "art": "stars",
+      "more": [
+        {
+          "art": "map",
+          "head": "Where they looked",
+          "text": "The team studied rock near Gubbio, Italy. The clay layer sat between rocks from the age of dinosaurs and the age after. It held about 100 times more iridium."
+        },
+        {
+          "art": "orbit",
+          "head": "The idea",
+          "text": "Iridium is far more common in meteorites. So they proposed that a huge asteroid struck 66 million years ago and darkened the sky."
+        },
+        {
+          "art": "volcano",
+          "head": "The proof arrived later",
+          "text": "A buried crater at Chicxulub in Mexico was linked to the impact in 1990. Volcanoes also played a part, and scientists still debate how much."
+        }
+      ],
+      "source": "https://doi.org/10.1126/science.208.4448.1095",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-ring-of-gyges",
+      "topic": "philosophy",
+      "head": "Would you stay good if no one could see?",
+      "body": "In Plato’s Republic, a shepherd finds a ring that makes him invisible. The question is whether you would still act fairly if you could never be caught.",
+      "art": "eye",
+      "more": [
+        {
+          "art": "page",
+          "head": "The story",
+          "text": "Glaucon tells the tale to challenge Socrates. He says that most people are fair only out of fear of getting caught, and would break rules if they could."
+        },
+        {
+          "art": "balance",
+          "head": "Socrates’ reply",
+          "text": "Plato answers that injustice harms the person who does it. A person who gives in to greed becomes ruled by desires, which he calls a sick soul."
+        },
+        {
+          "art": "key",
+          "head": "A modern test",
+          "text": "Try it on yourself. Think of a choice you would make differently if no one ever knew. That gap shows where your values depend on being watched."
+        }
+      ],
+      "source": "https://plato.stanford.edu/entries/plato-ethics-dialogues/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-marys-room",
+      "topic": "philosophy",
+      "head": "Can you know red without ever seeing it?",
+      "body": "Frank Jackson imagined Mary, who knows every physical fact about color but has lived in a black-and-white room. When she sees red, does she learn something new?",
+      "art": "prism",
+      "more": [
+        {
+          "art": "page",
+          "head": "The thought experiment",
+          "text": "Jackson put this in a 1982 paper. Mary has read everything science can say about light, eyes and brains. Then she steps outside and sees a red tomato."
+        },
+        {
+          "art": "split",
+          "head": "Two answers",
+          "text": "If she learns something new, then physical facts are not the whole story of the mind. If she doesn’t, then knowing the science is enough."
+        },
+        {
+          "art": "oddone",
+          "head": "A twist",
+          "text": "Jackson later changed his mind. He decided that the argument doesn’t prove what he first thought. Many philosophers still use it to test ideas about consciousness."
+        }
+      ],
+      "source": "https://plato.stanford.edu/entries/qualia-knowledge/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-is-ought",
+      "topic": "philosophy",
+      "head": "Facts alone never tell you what to do",
+      "body": "David Hume noticed that writers slide from “is” to “ought” without saying why. That something is natural or common does not show that it is right.",
+      "art": "arch",
+      "more": [
+        {
+          "art": "page",
+          "head": "Hume’s passage",
+          "text": "In his Treatise of Human Nature, from 1739, Hume said that moral claims often shift from describing the world to prescribing what we should do, with no explanation."
+        },
+        {
+          "art": "split",
+          "head": "The gap",
+          "text": "“Many people cheat” is a fact. “So cheating is fine” needs another step. Between the two sits a value you have to name out loud."
+        },
+        {
+          "art": "key",
+          "head": "Spotting it",
+          "text": "When someone argues from “it’s natural” or “everyone does it,” ask what value is doing the work. Philosophers still debate whether the gap can be closed."
+        }
+      ],
+      "source": "https://plato.stanford.edu/entries/hume-moral/",
+      "added": "2026-12-27"
+    },
+    {
+      "id": "wk-teletransporter",
+      "topic": "philosophy",
+      "head": "If you were copied exactly, would it be you?",
+      "body": "Derek Parfit asked us to imagine a machine that scans you, destroys the original and builds an exact copy on Mars. Did you travel, or die?",
+      "art": "halves",
+      "more": [
+        {
+          "art": "page",
+          "head": "Parfit’s machine",
+          "text": "He described it in his 1984 book Reasons and Persons. The copy has all your memories and your character, and believes it is you."
+        },
+        {
+          "art": "split",
+          "head": "Two reactions",
+          "text": "Some say you survive, since everything that matters carries over. Others say the original ended, and a new person woke up with your memories."
+        },
+        {
+          "art": "key",
+          "head": "Parfit’s surprise",
+          "text": "He argued that what matters is the continuity of memories and character, not a deeper self. He found that view oddly freeing, and less scary than it sounds."
+        }
+      ],
+      "source": "https://plato.stanford.edu/entries/identity-personal/",
+      "added": "2026-12-27"
     }
   ],
   "lessons": {
@@ -558,6 +1078,43 @@
         "why": "One small study can be a fluke. Results that other teams repeat deserve far more trust."
       },
       "source": "https://pubmed.ncbi.nlm.nih.gov/26315443/"
+    },
+    "wk-loan-cost": {
+      "topic": "money",
+      "title": "What a loan really costs",
+      "steps": [
+        {
+          "art": "pyramid",
+          "head": "Price plus rent",
+          "text": "A loan has two parts: the amount you borrow, called the principal, and the fee for using it, called interest. Interest is rent on the lender’s money."
+        },
+        {
+          "art": "decay",
+          "head": "Interest comes first",
+          "text": "Say you borrow $10,000 at 8 percent a year for five years. Your payment is about $203 a month. In month one, about $67 of that is interest."
+        },
+        {
+          "art": "bars",
+          "head": "Time changes the bill",
+          "text": "Over five years, that loan costs about $2,170 in interest. Over three years, the payment is about $313 a month, and interest drops to about $1,280."
+        },
+        {
+          "art": "key",
+          "head": "Compare the right number",
+          "text": "Judge a loan by its total cost, not just the monthly payment. Longer loans feel cheaper each month, but you pay more in the end."
+        }
+      ],
+      "quiz": {
+        "q": "Which change usually lowers the total interest on a loan?",
+        "options": [
+          "A longer repayment period",
+          "A shorter repayment period",
+          "A lower monthly reminder"
+        ],
+        "answer": 1,
+        "why": "A shorter term means the balance falls faster, so less interest piles up. The monthly payment is higher, but you pay less overall."
+      },
+      "source": "https://www.consumerfinance.gov/consumer-tools/"
     }
   },
   "books": {
@@ -611,6 +1168,57 @@
       },
       "source": "https://plato.stanford.edu/entries/thomas-kuhn/",
       "added": "2026-12-20"
+    },
+    "wk-righteous-mind": {
+      "topic": "psychology",
+      "title": "The Righteous Mind",
+      "author": "Jonathan Haidt",
+      "year": 2012,
+      "idea": "Why do decent people split over politics and religion? Haidt argues that moral feelings come first and reasons arrive afterward, to defend what we already feel.",
+      "steps": [
+        {
+          "art": "head",
+          "head": "Feeling first, reason second",
+          "text": "Haidt says we judge quickly and by gut feeling. Reasoning mostly arrives later, like a lawyer hired to defend a verdict already reached."
+        },
+        {
+          "art": "pillars",
+          "head": "The elephant and the rider",
+          "text": "He pictures the gut as a large elephant and conscious reason as a small rider. The rider can guide a bit, but rarely overrules the elephant."
+        },
+        {
+          "art": "blocks",
+          "head": "More than harm and fairness",
+          "text": "He proposes that morality rests on several foundations, such as care, fairness, loyalty, authority, sanctity and liberty. Cultures stress different ones."
+        },
+        {
+          "art": "crowd",
+          "head": "Why politics divides us",
+          "text": "Haidt argues that people on the left lean on fewer of these foundations than people on the right. So each side can seem to the other to lack morals."
+        },
+        {
+          "art": "net",
+          "head": "Morality binds and blinds",
+          "text": "Shared values bind a group together and help it cooperate. They can also blind its members to what the other side sees. Haidt sees both effects."
+        },
+        {
+          "art": "balance",
+          "head": "Fair criticism",
+          "text": "Critics question whether the foundations are the right list, and note that the research leans on survey answers. Still, the book is a clear case for listening first."
+        }
+      ],
+      "quiz": {
+        "q": "In Haidt’s picture, what does the rider stand for?",
+        "options": [
+          "Gut feelings",
+          "Conscious reasoning",
+          "Group loyalty"
+        ],
+        "answer": 1,
+        "why": "The rider is reasoning. It tends to explain and defend the elephant’s gut reactions, not steer them."
+      },
+      "source": "https://en.wikipedia.org/wiki/The_Righteous_Mind",
+      "added": "2026-12-27"
     }
   }
 }
